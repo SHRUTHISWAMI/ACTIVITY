@@ -1,0 +1,317 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.wrap { padding: 1.5rem 0; font-family: var(--font-sans); }
+.hdr { text-align: center; margin-bottom: 1.25rem; }
+.hdr h2 { font-size: 20px; font-weight: 500; color: var(--color-text-primary); }
+
+.scorebar { display: flex; align-items: center; justify-content: space-between; background: #EEEDFE; border-radius: 10px; padding: 12px 18px; margin-bottom: 1.25rem; border: 0.5px solid #AFA9EC; }
+.score-num { font-size: 22px; font-weight: 500; color: #3C3489; }
+.score-lbl { font-size: 12px; color: #534AB7; margin-bottom: 2px; }
+.score-right { font-size: 12px; color: #534AB7; text-align: right; }
+
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.tab { padding: 7px 14px; border: 0.5px solid var(--color-border-secondary); border-radius: 8px; font-size: 12px; cursor: pointer; background: var(--color-background-primary); color: var(--color-text-secondary); }
+.tab.active { background: #EEEDFE; color: #3C3489; border-color: #AFA9EC; font-weight: 500; }
+
+.sec { display: none; }
+.sec.active { display: block; }
+
+.qbox { background: var(--color-background-secondary); border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 1rem; border: 0.5px solid var(--color-border-tertiary); }
+.qbox h3 { font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 5px; }
+.qbox p { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+.badge { display: inline-block; font-size: 11px; padding: 2px 10px; border-radius: 999px; margin-bottom: 7px; font-weight: 500; }
+.b-for { background: #E1F5EE; color: #0F6E56; }
+.b-wh { background: #E6F1FB; color: #185FA5; }
+.b-dw { background: #FAEEDA; color: #854F0B; }
+
+.code { background: #26215C; color: #EEEDFE; border-radius: 8px; padding: 14px 16px; font-family: var(--font-mono); font-size: 13px; line-height: 1.85; margin: 10px 0; overflow-x: auto; }
+.kw { color: #AFA9EC; }
+.fn { color: #5DCAA5; }
+.nm { color: #FAC775; }
+.cm { color: #7F77DD; font-style: italic; }
+.st { color: #F0997B; }
+
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.opt { padding: 10px 12px; border: 0.5px solid var(--color-border-secondary); border-radius: 8px; font-size: 13px; cursor: pointer; background: var(--color-background-primary); color: var(--color-text-primary); text-align: left; font-family: var(--font-mono); }
+.opt:hover { background: var(--color-background-secondary); }
+.opt.ok { background: #EAF3DE; color: #27500A; border-color: #97C459; pointer-events: none; }
+.opt.ng { background: #FCEBEB; color: #791F1F; border-color: #F09595; pointer-events: none; }
+.opt.locked { pointer-events: none; }
+
+.fb { margin-top: 10px; font-size: 13px; padding: 8px 12px; border-radius: 8px; display: none; line-height: 1.6; }
+.fb.show { display: block; }
+.fb.ok { background: #EAF3DE; color: #27500A; }
+.fb.ng { background: #FCEBEB; color: #791F1F; }
+
+.inp { width: 100%; padding: 9px 12px; border: 0.5px solid var(--color-border-secondary); border-radius: 8px; font-size: 13px; font-family: var(--font-mono); background: var(--color-background-primary); color: var(--color-text-primary); margin-top: 6px; }
+.inp:focus { outline: none; border-color: #7F77DD; }
+
+.chkbtn { margin-top: 10px; padding: 8px 18px; border: 0.5px solid var(--color-border-secondary); border-radius: 8px; font-size: 13px; cursor: pointer; background: var(--color-background-primary); color: var(--color-text-primary); }
+.chkbtn:hover { background: var(--color-background-secondary); }
+
+.nxtbtn { margin-top: 12px; padding: 9px 20px; border: 0.5px solid #AFA9EC; border-radius: 8px; font-size: 13px; cursor: pointer; background: #EEEDFE; color: #3C3489; font-weight: 500; display: none; }
+.nxtbtn.show { display: inline-block; }
+
+.tr-hdr { display: flex; gap: 8px; margin-bottom: 4px; }
+.tr-h { font-size: 11px; color: var(--color-text-secondary); font-weight: 500; text-align: center; }
+.tr-row { display: flex; gap: 8px; margin: 5px 0; }
+.tc { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); padding: 5px 8px; border-radius: 6px; font-family: var(--font-mono); font-size: 13px; text-align: center; color: var(--color-text-primary); }
+.tc.hi { background: #EEEDFE; color: #3C3489; border-color: #AFA9EC; }
+.w80 { min-width: 80px; }
+.w60 { min-width: 60px; }
+.w100 { min-width: 100px; }
+</style>
+
+<div class="wrap">
+<h2 class="sr-only">Interactive activity on iterative statements in C programming</h2>
+
+<div class="hdr">
+  <h2>Iterative Statements in C</h2>
+</div>
+
+<div class="scorebar">
+  <div>
+    <div class="score-lbl">Score</div>
+    <div class="score-num" id="scoreNum">0 / 0</div>
+  </div>
+  <div class="score-right">Answer each question<br>then tap Next</div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="go('q1',0)">Q1 — for loop</button>
+  <button class="tab" onclick="go('q2',1)">Q2 — while loop</button>
+  <button class="tab" onclick="go('q3',2)">Q3 — do-while</button>
+  <button class="tab" onclick="go('q4',3)">Q4 — trace it</button>
+  <button class="tab" onclick="go('q5',4)">Q5 — fill blank</button>
+</div>
+
+<div id="q1" class="sec active">
+  <div class="qbox">
+    <span class="badge b-for">for loop</span>
+    <h3>How many times does this loop run?</h3>
+    <p>Look at the code and choose the correct output.</p>
+  </div>
+  <div class="code">
+<span class="kw">#include</span> <span class="st">&lt;stdio.h&gt;</span><br>
+<span class="kw">int</span> <span class="fn">main</span>() {<br>
+&nbsp;&nbsp;<span class="kw">int</span> i;<br>
+&nbsp;&nbsp;<span class="kw">for</span> (i = <span class="nm">1</span>; i &lt;= <span class="nm">5</span>; i++) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">printf</span>(<span class="st">"%d "</span>, i);<br>
+&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;<span class="kw">return</span> <span class="nm">0</span>;<br>
+}
+  </div>
+  <div class="opts">
+    <button class="opt" onclick="mcq(this,'q1','a')">a) 1 2 3 4</button>
+    <button class="opt" onclick="mcq(this,'q1','b')">b) 1 2 3 4 5</button>
+    <button class="opt" onclick="mcq(this,'q1','c')">c) 0 1 2 3 4 5</button>
+    <button class="opt" onclick="mcq(this,'q1','d')">d) 2 3 4 5</button>
+  </div>
+  <div class="fb" id="fb1"></div>
+  <button class="nxtbtn" id="nx1" onclick="go('q2',1)">Next question →</button>
+</div>
+
+<div id="q2" class="sec">
+  <div class="qbox">
+    <span class="badge b-wh">while loop</span>
+    <h3>What is the final value of <code>count</code>?</h3>
+    <p>Trace through the while loop and find the answer.</p>
+  </div>
+  <div class="code">
+<span class="kw">int</span> count = <span class="nm">0</span>;<br>
+<span class="kw">while</span> (count &lt; <span class="nm">4</span>) {<br>
+&nbsp;&nbsp;count = count + <span class="nm">2</span>;<br>
+}<br>
+<span class="fn">printf</span>(<span class="st">"%d"</span>, count);
+  </div>
+  <div class="opts">
+    <button class="opt" onclick="mcq(this,'q2','a')">a) 2</button>
+    <button class="opt" onclick="mcq(this,'q2','b')">b) 3</button>
+    <button class="opt" onclick="mcq(this,'q2','c')">c) 4</button>
+    <button class="opt" onclick="mcq(this,'q2','d')">d) 6</button>
+  </div>
+  <div class="fb" id="fb2"></div>
+  <button class="nxtbtn" id="nx2" onclick="go('q3',2)">Next question →</button>
+</div>
+
+<div id="q3" class="sec">
+  <div class="qbox">
+    <span class="badge b-dw">do-while loop</span>
+    <h3>How many times does this body execute?</h3>
+    <p>Remember: do-while always runs at least once!</p>
+  </div>
+  <div class="code">
+<span class="kw">int</span> x = <span class="nm">10</span>;<br>
+<span class="kw">do</span> {<br>
+&nbsp;&nbsp;<span class="fn">printf</span>(<span class="st">"Hello\n"</span>);<br>
+&nbsp;&nbsp;x++;<br>
+} <span class="kw">while</span> (x &lt; <span class="nm">10</span>);
+  </div>
+  <div class="opts">
+    <button class="opt" onclick="mcq(this,'q3','a')">a) 0 times</button>
+    <button class="opt" onclick="mcq(this,'q3','b')">b) 1 time</button>
+    <button class="opt" onclick="mcq(this,'q3','c')">c) 10 times</button>
+    <button class="opt" onclick="mcq(this,'q3','d')">d) Infinite loop</button>
+  </div>
+  <div class="fb" id="fb3"></div>
+  <button class="nxtbtn" id="nx3" onclick="go('q4',3)">Next question →</button>
+</div>
+
+<div id="q4" class="sec">
+  <div class="qbox">
+    <span class="badge b-for">for loop — trace</span>
+    <h3>Complete the trace table</h3>
+    <p>Fill in the final value of <code>s</code> when the loop ends.</p>
+  </div>
+  <div class="code">
+<span class="kw">int</span> s = <span class="nm">0</span>;<br>
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="nm">1</span>; i &lt;= <span class="nm">3</span>; i++) {<br>
+&nbsp;&nbsp;s = s + i;<br>
+}
+  </div>
+  <div style="margin-top:10px;">
+    <div class="tr-hdr">
+      <div class="tr-h w80">Iteration</div>
+      <div class="tr-h w60">i</div>
+      <div class="tr-h w60">s</div>
+      <div class="tr-h w100">i &lt;= 3 ?</div>
+    </div>
+    <div class="tr-row"><div class="tc w80" style="font-size:12px;color:var(--color-text-secondary)">Start</div><div class="tc w60">—</div><div class="tc w60">0</div><div class="tc w100">—</div></div>
+    <div class="tr-row"><div class="tc w80" style="font-size:12px;color:var(--color-text-secondary)">1st</div><div class="tc hi w60">1</div><div class="tc hi w60">1</div><div class="tc w100">true</div></div>
+    <div class="tr-row"><div class="tc w80" style="font-size:12px;color:var(--color-text-secondary)">2nd</div><div class="tc w60">2</div><div class="tc w60">?</div><div class="tc w100">true</div></div>
+    <div class="tr-row"><div class="tc w80" style="font-size:12px;color:var(--color-text-secondary)">3rd</div><div class="tc w60">3</div><div class="tc w60">?</div><div class="tc w100">true</div></div>
+    <div class="tr-row"><div class="tc w80" style="font-size:12px;color:var(--color-text-secondary)">Exit</div><div class="tc w60">4</div><div class="tc w60">?</div><div class="tc w100">false</div></div>
+  </div>
+  <div style="margin-top:12px;">
+    <label style="font-size:13px;color:var(--color-text-secondary);">Final value of <code>s</code>:</label>
+    <input class="inp" type="number" id="t4" placeholder="Enter a number" style="width:200px;" />
+    <br><button class="chkbtn" onclick="checkTrace()">Check answer</button>
+  </div>
+  <div class="fb" id="fb4"></div>
+  <button class="nxtbtn" id="nx4" onclick="go('q5',4)">Next question →</button>
+</div>
+
+<div id="q5" class="sec">
+  <div class="qbox">
+    <span class="badge b-wh">fill in the blank</span>
+    <h3>Print numbers 1 to 10 using a while loop</h3>
+    <p>Fill in the two missing parts.</p>
+  </div>
+  <div class="code">
+<span class="kw">int</span> i = <span class="nm">1</span>;<br>
+<span class="kw">while</span> (i &lt;= ___) { &nbsp;<span class="cm">/* blank 1 */</span><br>
+&nbsp;&nbsp;<span class="fn">printf</span>(<span class="st">"%d\n"</span>, i);<br>
+&nbsp;&nbsp;___ ;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cm">/* blank 2 */</span><br>
+}
+  </div>
+  <div style="margin-top:12px;display:flex;flex-direction:column;gap:10px;">
+    <div>
+      <label style="font-size:13px;color:var(--color-text-secondary);display:block;margin-bottom:4px;">Blank 1 — the limit value:</label>
+      <input class="inp" id="b1" placeholder="e.g. 5" style="width:200px;" />
+    </div>
+    <div>
+      <label style="font-size:13px;color:var(--color-text-secondary);display:block;margin-bottom:4px;">Blank 2 — how to increment i:</label>
+      <input class="inp" id="b2" placeholder="e.g. i++" style="width:200px;" />
+    </div>
+  </div>
+  <button class="chkbtn" onclick="checkFill()">Check answer</button>
+  <div class="fb" id="fb5"></div>
+  <button class="nxtbtn show" id="nx5" onclick="finish()">See final score ↗</button>
+</div>
+
+</div>
+
+<script>
+var S = {q1:null,q2:null,q3:null,q4:null,q5:null};
+var ANS = {q1:'b',q2:'c',q3:'b'};
+var EXP = {
+  q1:'Correct! i goes from 1 to 5 inclusive — prints: 1 2 3 4 5',
+  q2:'Correct! count: 0 → 2 → 4. At 4, condition 4<4 is false. Output: 4',
+  q3:'Correct! x=10, body runs once printing Hello. Then 11<10 is false — stops.'
+};
+var ERR = {
+  q1:'Not quite. i starts at 1, ends when i>5, so 1 2 3 4 5 is printed.',
+  q2:'Not quite. count: 0→2→4. Loop checks 4<4 which is false. Answer is 4.',
+  q3:'Not quite. do-while runs the body FIRST, then checks. x=10, 11<10 is false — body ran exactly once.'
+};
+
+function refreshScore() {
+  var total = 0, got = 0;
+  for (var k in S) { if (S[k] !== null) { total++; if (S[k]===1) got++; } }
+  document.getElementById('scoreNum').textContent = got + ' / ' + total;
+}
+
+function go(id, idx) {
+  document.querySelectorAll('.sec').forEach(function(s){ s.classList.remove('active'); });
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.tab')[idx].classList.add('active');
+}
+
+function mcq(btn, q, chosen) {
+  if (S[q] !== null) return;
+  var correct = ANS[q];
+  var all = btn.closest('.opts').querySelectorAll('.opt');
+  all.forEach(function(b){ b.classList.add('locked'); });
+  var fb = document.getElementById('fb' + q.slice(1));
+  if (chosen === correct) {
+    btn.classList.add('ok');
+    S[q] = 1;
+    fb.className = 'fb show ok';
+    fb.textContent = EXP[q];
+  } else {
+    btn.classList.add('ng');
+    S[q] = 0;
+    fb.className = 'fb show ng';
+    fb.textContent = ERR[q];
+    all.forEach(function(b){
+      if (b.textContent.trim().startsWith(correct)) b.classList.add('ok');
+    });
+  }
+  refreshScore();
+  document.getElementById('nx' + q.slice(1)).classList.add('show');
+}
+
+function checkTrace() {
+  if (S.q4 !== null) return;
+  var v = document.getElementById('t4').value.trim();
+  var fb = document.getElementById('fb4');
+  if (v === '6') {
+    S.q4 = 1;
+    fb.className = 'fb show ok';
+    fb.textContent = 'Correct! s = 0+1+2+3 = 6. The loop adds 1, then 2, then 3.';
+  } else {
+    S.q4 = 0;
+    fb.className = 'fb show ng';
+    fb.textContent = 'Not quite. Trace: s=0 → s=0+1=1 → s=1+2=3 → s=3+3=6. Final answer: 6.';
+  }
+  refreshScore();
+  document.getElementById('nx4').classList.add('show');
+}
+
+function checkFill() {
+  if (S.q5 !== null) return;
+  var b1 = document.getElementById('b1').value.trim();
+  var b2 = document.getElementById('b2').value.trim().replace(/\s/g,'');
+  var fb = document.getElementById('fb5');
+  var ok1 = b1 === '10';
+  var ok2 = b2==='i++' || b2==='i=i+1' || b2==='i+=1';
+  if (ok1 && ok2) {
+    S.q5 = 1;
+    fb.className = 'fb show ok';
+    fb.textContent = 'Correct! while (i <= 10) { printf(...); i++; } loops from 1 to 10.';
+  } else {
+    S.q5 = 0;
+    fb.className = 'fb show ng';
+    fb.textContent = 'Not quite. Blank 1 = 10 (the limit), Blank 2 = i++ (to increment i each time).';
+  }
+  refreshScore();
+}
+
+function finish() {
+  var total = 0, got = 0;
+  for (var k in S) { if (S[k]!==null) { total++; if(S[k]===1) got++; } }
+  sendPrompt('Activity complete! I scored ' + got + ' out of ' + total + ' on the C iterative statements activity. Give me a quick recap of for, while, and do-while differences and suggest what I should practice next.');
+}
+</script>
